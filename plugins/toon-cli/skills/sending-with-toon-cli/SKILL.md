@@ -80,7 +80,7 @@ toon event publish --kind 7 --content '+' --tags '[["e","<id>","<ws-url>","<auth
 ## Querying
 
 `toon event query <ws-url> --filter <json>` prints the stored events of a relay that match one
-NIP-01 filter, and costs nothing. A data skill's read is the filter, given as `--filter '<json>':
+NIP-01 filter, and costs nothing. A data skill's read is the filter, given as `--filter '<json>'`:
 
 ```
 toon event query <ws-url> --filter '{"kinds":[1],"authors":["<key>"],"limit":20}'
