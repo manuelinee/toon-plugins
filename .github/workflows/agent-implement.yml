@@ -226,6 +226,11 @@ jobs:
               (re.compile(r"nsec1[a-z0-9]{20,}"), "***REDACTED***"),
               (re.compile(r"-----BEGIN[^-]*PRIVATE KEY-----.*?-----END[^-]*PRIVATE KEY-----",
                           re.DOTALL), "***REDACTED***"),
+              # A key cut off before its END line (a truncated log) still holds key
+              # material: redact the header and the base64 lines that follow it.
+              (re.compile(r"-----BEGIN[^-]*PRIVATE KEY-----(?:[ \t]+[A-Za-z0-9+/=]{40,}"
+                          r"|(?:[ \t]*\r?\n[ \t]*[A-Za-z0-9+/=]{8,})+)"),
+               "***REDACTED***"),
               (re.compile(
                   r"((?:private[_\-]?key|secret[_\-]?key|signer[_\-]?key|priv[_\-]?key|keyId)"
                   r"[\"'\s:=]{0,6})(?:0x)?[0-9a-fA-F]{64}",
